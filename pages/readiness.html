@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognivex | Readiness Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #8b9cff;
+        }
+
+        .card {
+            background: #1c293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: #29384d;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .number {
+            font-size: 28px;
+            color: #aebcff;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 14px;
+            background: #344256;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: #8b9cff;
+            transition: width 0.3s;
+        }
+
+        #reportStatus {
+            color: #aebcff;
+            margin-top: 15px;
+        }
+
+        .back {
+            color: #aebcff;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+    }
+
+    .nav-menu a {
+    color: #aebcff;
+    text-decoration: none;
+    background: #1c293b;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    }
+
+    .nav-menu a:hover {
+    background: #344256;
+    color: white;
+    }
+    .nav-menu a.active {
+    background: #8b9cff;
+    color: #101827;
+    font-weight: bold;
+    border: 1px solid #aebcff;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>COGNIVEX</h1>
+        <p>Scholarship Readiness Report</p>
+    </header>
+
+    <nav class="nav-menu">
+    <a href="../index.html">Home</a>
+    <a href="assistant.html">AI Assistant</a>
+    <a href="checklist.html">Document Checklist</a>
+    <a href="readiness.html" class="active">Readiness Report</a>
+    <a href="sources.html">Sources</a>
+    </nav>
+
+    <div class="card">
+        <h2>Your Document Summary</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="number" id="total">7</div>
+                <p>Total Documents</p>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="completed">0</div>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="pending">7</div>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="percentage">0%</div>
+                <p>Readiness</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Readiness Progress</h2>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="reportStatus">
+            Please complete your document checklist.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Recommendation</h2>
+        <p id="recommendation">
+            Start by collecting your required scholarship documents.
+        </p>
+    </div>
+
+    <a class="back" href="checklist.html">
+        ← Back to Document Checklist
+    </a>
+
+</div>
+
+<script>
+
+    // Read saved checklist data
+    const STORAGE_KEY = "cognivexDocuments";
+
+    let savedDocuments = {};
+
+    try {
+        savedDocuments = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        ) || {};
+    } catch (error) {
+        savedDocuments = {};
+    }
+
+    const total = 7;
+
+    const completed = Object.values(savedDocuments)
+        .filter(value => value === true).length;
+
+    const pending = total - completed;
+
+    const percentage = Math.round(
+        (completed / total) * 100
+    );
+
+    // Update summary
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("completed").textContent =
+        completed;
+
+    document.getElementById("pending").textContent =
+        pending;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    // Update progress bar
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    // Update recommendation
+    if (percentage === 100) {
+
+        document.getElementById("reportStatus").textContent =
+            "All listed documents are marked ready!";
+
+        document.getElementById("recommendation").textContent =
+            "Review each document and verify the official scholarship requirements.";
+
+    } else if (percentage > 0) {
+
+        document.getElementById("reportStatus").textContent =
+            "Your document checklist is in progress.";
+
+        document.getElementById("recommendation").textContent =
+            pending + " documents are still pending. Collect them and verify the official scholarship requirements.";
+
+    } else {
+
+        document.getElementById("reportStatus").textContent =
+            "Please complete your document checklist.";
+
+        document.getElementById("recommendation").textContent =
+            "Start by collecting your required scholarship documents.";
+
+    }
+
+</script>
+
+</body>
+</html>

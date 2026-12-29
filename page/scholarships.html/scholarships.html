@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships | Cognivex</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #17243d;
+}
+
+header {
+    background: #10213d;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #5eead4;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10213d, #087f8c);
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px #00000012;
+}
+
+h2 {
+    margin-bottom: 16px;
+    color: #10213d;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 14px;
+    border: 1px solid #b8c4d4;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button, .btn {
+    display: inline-block;
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    margin: 5px 5px 5px 0;
+}
+
+button:hover, .btn:hover {
+    background: #075e69;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card h3 {
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.checklist label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.checklist input {
+    width: auto;
+    margin: 0;
+}
+
+#eligibilityResult {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #087f8c;
+}
+
+footer {
+    background: #10213d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../../index.html" class="logo">
+        Cognivex
+    </a>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="../conversation.html">Voice Navigator</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Scholarship Explorer</h1>
+    <p>Discover scholarships and check your eligibility</p>
+</section>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Search Scholarships</h2>
+
+        <input type="text"
+               id="search"
+               placeholder="Search scholarships..."
+               oninput="render()">
+
+        <select id="level" onchange="render()">
+            <option value="All">All Education Levels</option>
+            <option value="School">School</option>
+            <option value="UG">Undergraduate</option>
+            <option value="PG">Postgraduate</option>
+        </select>
+
+        <button onclick="render()">Search</button>
+        <button onclick="listen()">🔊 Listen to Scholarships</button>
+
+        <p id="voiceStatus"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Eligibility Checker</h2>
+
+        <label>Education Level</label>
+
+        <select id="education">
+            <option value="">Select level</option>
+            <option value="School">School</option>
+            <option value="UG">Undergraduate</option>
+            <option value="PG">Postgraduate</option>
+        </select>
+
+        <label>Annual Family Income (₹)</label>
+
+        <input type="number"
+               id="income"
+               min="0"
+               placeholder="Enter annual income">
+
+        <button onclick="checkEligibility()">
+            Check Eligibility
+        </button>
+
+        <p id="eligibilityResult"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Document Checklist</h2>
+
+        <div class="checklist">
+            <label>
+                <input type="checkbox"> Aadhaar Card
+            </label>
+
+            <label>
+                <input type="checkbox"> Income Certificate
+            </label>
+
+            <label>
+                <input type="checkbox"> Marksheet
+            </label>
+
+            <label>
+                <input type="checkbox"> Bank Passbook
+            </label>
+
+            <label>
+                <input type="checkbox"> Community Certificate
+            </label>
+
+            <label>
+                <input type="checkbox"> Passport Photo
+            </label>
+        </div>
+
+        <p id="count">0 of 6 documents ready</p>
+    </section>
+
+    <section class="panel">
+        <h2>Available Scholarships</h2>
+
+        <p id="resultCount"></p>
+
+        <br>
+
+        <div id="results"></div>
+
+        <p style="margin-top:15px;color:#666;">
+            Prototype demonstration only. Verify actual eligibility
+            and application details on official portals.
+        </p>
+    </section>
+
+    <a href="../../index.html" class="btn">
+        ← Back to Home
+    </a>
+
+    <a href="../conversation.html" class="btn">
+        Voice Navigator →
+    </a>
+
+</main>
+
+<footer>
+    <p>© 2026 Cognivex | Scholarship Assistance</p>
+</footer>
+
+<script>
+
+const scholarships = [
+    {
+        name: "National Scholarship Portal",
+        level: "UG",
+        description: "Explore government scholarship schemes."
+    },
+    {
+        name: "School Education Scholarship",
+        level: "School",
+        description: "Explore financial support for school students."
+    },
+    {
+        name: "Postgraduate Scholarship",
+        level: "PG",
+        description: "Explore scholarship opportunities for PG students."
+    },
+    {
+        name: "Undergraduate Education Support",
+        level: "UG",
+        description: "Explore financial assistance for undergraduate students."
+    }
+];
+
+let visibleScholarships = [];
+
+function render() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const level = document.getElementById("level").value;
+
+    const results = document.getElementById("results");
+
+    visibleScholarships = scholarships.filter(function(s) {
+        const matchesSearch =
+            s.name.toLowerCase().includes(search);
+
+        const matchesLevel =
+            level === "All" || s.level === level;
+
+        return matchesSearch && matchesLevel;
+    });
+
+    results.innerHTML = "";
+
+    document.getElementById("resultCount").textContent =
+        visibleScholarships.length + " opportunities found";
+
+    if (visibleScholarships.length === 0) {
+        results.innerHTML = "<p>No scholarships found.</p>";
+        return;
+    }
+
+    visibleScholarships.forEach(function(s) {
+        results.innerHTML += `
+            <div class="card">
+                <h3>${s.name}</h3>
+                <p><b>Level:</b> ${s.level}</p>
+                <p>${s.description}</p>
+            </div>
+        `;
+    });
+}
+
+function checkEligibility() {
+    const education = document.getElementById("education").value;
+    const incomeInput = document.getElementById("income");
+    const result = document.getElementById("eligibilityResult");
+
+    if (!education || incomeInput.value === "" ||
+        Number(incomeInput.value) < 0) {
+        result.textContent = "Please enter valid details.";
+        return;
+    }
+
+    const income = Number(incomeInput.value);
+
+    if (income <= 250000) {
+        result.textContent =
+            "Demo result: You may qualify for income-based assistance. Verify scheme requirements.";
+    } else {
+        result.textContent =
+            "Demo result: Explore other scholarship schemes. Eligibility varies.";
+    }
+}
+
+function listen() {
+    const status = document.getElementById("voiceStatus");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "Voice output is not supported.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const message = visibleScholarships.length
+        ? visibleScholarships.map(function(s) {
+            return s.name;
+        }).join(". ")
+        : "No scholarships found.";
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = "en-IN";
+
+    window.speechSynthesis.speak(speech);
+
+    status.textContent = "Reading scholarship results...";
+}
+
+function updateCount() {
+    const boxes = document.querySelectorAll(
+        ".checklist input"
+    );
+
+    const checked = document.querySelectorAll(
+        ".checklist input:checked"
+    );
+
+    document.getElementById("count").textContent =
+        checked.length + " of " + boxes.length +
+        " documents ready";
+}
+
+document.querySelectorAll(".checklist input")
+    .forEach(function(box) {
+        box.addEventListener("change", updateCount);
+    });
+
+render();
+
+</script>
+
+</body>
+</html>

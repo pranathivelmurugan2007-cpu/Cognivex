@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognivex | AI Scholarship Assistant</title>
+    <link rel="stylesheet" href="css/assistant.css">
+
+    <style>
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background: #172438;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            background: #293b55;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .nav-menu a:hover {
+            background: #6479dc;
+        }
+        .nav-menu a.active {
+    background: #8b9cff;
+    color: #101827;
+    font-weight: bold;
+    border: 1px solid #aebcff;
+    }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="topbar">
+            <a href="../index.html" class="logo">COGNIVEX</a>
+            <span>Scholarship Voice Navigator</span>
+        </header>
+
+        <nav class="nav-menu">
+        <a href="assistant.html" class="active">AI Assistant</a>
+        <a href="checklist.html">Document Checklist</a>
+        <a href="readiness.html">Readiness Report</a>
+        <a href="sources.html">Sources</a>
+        </nav>
+
+        <main class="chat-container">
+
+            <div class="welcome">
+                <div class="bot-icon">✦</div>
+                <h1>How can I help you today?</h1>
+                <p>
+                    Ask your scholarship questions in
+                    Tamil or English.
+                </p>
+            </div>
+
+            <div id="chatMessages" class="messages">
+                <div class="message bot">
+                    Hello! Welcome to Cognivex.
+                    How can I assist you with scholarships?
+                </div>
+            </div>
+
+            <div class="voice-options">
+                <label for="voiceLanguage">Voice Language:</label>
+
+                <select id="voiceLanguage">
+                    <option value="ta-IN">Tamil</option>
+                    <option value="en-IN">English</option>
+                </select>
+
+                <span id="voiceStatus">Ready to speak</span>
+            </div>
+
+            <div class="input-area">
+                <button id="voiceBtn" title="Voice input">🎙</button>
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your question here..."
+                >
+
+                <button id="sendBtn">Send</button>
+            </div>
+
+            <p class="notice">
+                Demo assistant • Official scholarship information
+                requires verification.
+            </p>
+
+        </main>
+    </div>
+
+    <script src="js/assistant.js"></script>
+    <script src="js/voice.js"></script>
+
+</body>
+</html>

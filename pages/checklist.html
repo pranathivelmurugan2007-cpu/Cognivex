@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognivex | Document Checklist</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #8b9cff;
+        }
+
+        .card {
+            background: #1c293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            background: #344256;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: #8b9cff;
+            transition: width 0.3s;
+        }
+
+        .document {
+            padding: 14px 0;
+            border-bottom: 1px solid #344256;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 12px;
+            accent-color: #8b9cff;
+            transform: scale(1.2);
+        }
+
+        .document label {
+            cursor: pointer;
+        }
+
+        #count {
+            color: #aebcff;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #aebcff;
+            text-decoration: none;
+        }
+        .nav-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+    }
+
+    .nav-menu a {
+    color: #aebcff;
+    text-decoration: none;
+    background: #1c293b;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    }
+
+    .nav-menu a:hover {
+    background: #344256;
+    color: white;
+    }
+    .nav-menu a.active {
+    background: #8b9cff;
+    color: #101827;
+    font-weight: bold;
+    border: 1px solid #aebcff;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>COGNIVEX</h1>
+        <p>Scholarship Document Checklist</p>
+    </header>
+
+    <nav class="nav-menu">
+    <a href="../index.html">Home</a>
+    <a href="assistant.html">AI Assistant</a>
+    <a href="checklist.html" class="active">Document Checklist</a>
+    <a href="readiness.html">Readiness Report</a>
+    <a href="sources.html">Sources</a>
+    </nav>
+
+    <div class="card">
+        <h2>Required Documents</h2>
+        <p>Tick the documents you have ready.</p>
+
+        <div id="documentList">
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="aadhaar">
+                    Aadhaar Card
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="income">
+                    Income Certificate
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="marksheet">
+                    Previous Year Marksheet
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="bank">
+                    Bank Passbook
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="photo">
+                    Passport Size Photo
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="community">
+                    Community Certificate (if applicable)
+                </label>
+            </div>
+
+            <div class="document">
+                <label>
+                    <input type="checkbox" data-id="bonafide">
+                    College Bonafide Certificate
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Document Readiness</h2>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="count">0 of 7 documents ready (0%)</p>
+    </div>
+
+    <a class="back" href="assistant.html">
+        ← Back to AI Assistant
+    </a>
+
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll(
+        'input[type="checkbox"]'
+    );
+
+    const progressBar = document.getElementById("progressBar");
+    const count = document.getElementById("count");
+
+    const STORAGE_KEY = "cognivexDocuments";
+
+    // Load previously saved checkbox details
+    let savedDocuments = {};
+
+    try {
+        savedDocuments = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        ) || {};
+    } catch (error) {
+        savedDocuments = {};
+    }
+
+    // Restore checkbox selections
+    checkboxes.forEach(checkbox => {
+        const id = checkbox.dataset.id;
+
+        checkbox.checked = savedDocuments[id] === true;
+
+        checkbox.addEventListener("change", updateProgress);
+    });
+
+    function updateProgress() {
+
+        const total = checkboxes.length;
+
+        const completed = document.querySelectorAll(
+            'input[type="checkbox"]:checked'
+        ).length;
+
+        const percentage = Math.round(
+            (completed / total) * 100
+        );
+
+        progressBar.style.width = percentage + "%";
+
+        count.textContent =
+            completed + " of " + total +
+            " documents ready (" + percentage + "%)";
+
+        // Save checkbox selections
+        const documents = {};
+
+        checkboxes.forEach(checkbox => {
+            documents[checkbox.dataset.id] = checkbox.checked;
+        });
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(documents)
+        );
+    }
+
+    // Display saved progress when page opens
+    updateProgress();
+
+</script>
+
+</body>
+</html>
