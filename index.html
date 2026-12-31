@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>COGNIVEX | Scholarship Voice Navigator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #142231;
+      --teal: #20b8a6;
+      --light: #edf2f6;
+      --white: #ffffff;
+      --muted: #64748b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 75px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .logo-icon {
+      background: var(--teal);
+      color: var(--navy);
+      width: 43px;
+      height: 43px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: white;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-btn {
+      background: var(--teal);
+      color: var(--navy);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--teal);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(
+        135deg, #142231, #203d52
+      );
+      color: white;
+      padding: 85px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero p {
+      color: #d4e0eb;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* PREVIEW CARD */
+
+    .preview-card {
+      background: white;
+      color: var(--navy);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px #0002;
+    }
+
+    .preview-header {
+      color: #087f75;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 12px;
+    }
+
+    .preview-icon {
+      font-size: 42px;
+      margin-top: 18px;
+    }
+
+    .preview-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .preview-item {
+      background: #edf8f6;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-item span {
+      color: #087f75;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    /* FEATURES */
+
+    .section {
+      padding: 65px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      display: block;
+      background: white;
+      border: 1px solid #dce5ed;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 5px 15px #1422310d;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      background: #e2f7f3;
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+    }
+
+    .card-link {
+      display: inline-block;
+      color: #087f75;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* ELIGIBILITY */
+
+    .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid #dce5ed;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 16px;
+      border: 1px solid #b8c5d3;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .result {
+      background: #e2f7f3;
+      color: #075e56;
+      padding: 16px;
+      margin-top: 18px;
+      border-radius: 10px;
+    }
+
+    /* HOW IT WORKS */
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      border: 1px solid #dce5ed;
+    }
+
+    .step-number {
+      color: #087f75;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .step p {
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--navy);
+      color: white;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1000px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content,
+      .feature-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="navbar container">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon">C</span>
+        COGNIVEX
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+
+        <a href="#home">Home</a>
+
+        <a href="./page/scholarships.html/scholarships.html">
+          Scholarships
+        </a>
+
+        <a href="#eligibility">Eligibility</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="#about">About</a>
+
+        <a href="#contact">Contact</a>
+
+       <a href="./pages/assistant.html" class="nav-btn">
+      Start Assistant
+    </a>
+      <a href="pages/checklist.html">Document Checklist</a>
+
+   <a href="pages/readiness.html">Readiness Report</a>
+
+   <a href="pages/sources.html">Sources</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+      <div class="container hero-content">
+
+        <div class="hero-text">
+
+          <span class="eyebrow">
+            SCHOLARSHIP VOICE NAVIGATOR
+          </span>
+
+          <h1>
+            Your Scholarship Journey
+            <span>Starts Here.</span>
+          </h1>
+
+          <p>
+            Discover scholarship opportunities,
+            understand eligibility requirements
+            and prepare your documents with
+            voice-assisted guidance.
+          </p>
+
+          <div class="hero-buttons">
+
+           <a href="./pages/assistant.html"
+   class="btn btn-primary">
+  Start Assistant →
+</a>
+
+            <a href="./page/scholarships.html/scholarships.html"
+               class="btn btn-outline">
+              Explore Scholarships
+            </a>
+
+          </div>
+        </div>
+
+        <div class="preview-card">
+
+          <div class="preview-header">
+            ● Cognivex Navigator
+          </div>
+
+          <div class="preview-icon">🎓</div>
+
+          <h2>Scholarship Guidance</h2>
+
+          <p>Explore. Prepare. Verify.</p>
+
+          <div class="preview-item">
+            <span>01</span> Discover scholarships
+          </div>
+
+          <div class="preview-item">
+            <span>02</span> Check eligibility
+          </div>
+
+          <div class="preview-item">
+            <span>03</span> Prepare documents
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            OUR FEATURES
+          </span>
+
+          <h2>Scholarship Assistance</h2>
+
+          <p>
+            Simple tools for your scholarship journey.
+          </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+          <a href="./page/conversation.html"
+             class="feature-card">
+
+            <div class="feature-icon">🎙</div>
+
+            <h3>Voice Assistant</h3>
+
+            <p>
+              Explore scholarship guidance
+              using voice assistance.
+            </p>
+
+            <span class="card-link">
+              Open Assistant →
+            </span>
+
+          </a>
+
+          <a href="./page/scholarships.html/scholarships.html"
+             class="feature-card">
+
+            <div class="feature-icon">🔍</div>
+
+            <h3>Scholarship Explorer</h3>
+
+            <p>
+              Browse scholarships, filter results
+              and review requirements.
+            </p>
+
+            <span class="card-link">
+              Explore Scholarships →
+            </span>
+
+          </a>
+
+          <a href="./page/scholarships.html/scholarships.html"
+             class="feature-card">
+
+            <div class="feature-icon">📋</div>
+
+            <h3>Document Checklist</h3>
+
+            <p>
+              Track required documents
+              and check your progress.
+            </p>
+
+            <span class="card-link">
+              View Checklist →
+            </span>
+
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY -->
+
+    <section class="section" id="eligibility">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            ELIGIBILITY CHECKER
+          </span>
+
+          <h2>Check Your Education Level</h2>
+
+          <p>
+            Explore guidance based on your
+            current education level.
+          </p>
+
+        </div>
+
+        <div class="panel">
+
+          <label for="educationLevel">
+            Current Education Level
+          </label>
+
+          <select id="educationLevel"
+                  class="field">
+
+            <option value="">Select your level</option>
+
+            <option value="School">School</option>
+
+            <option value="UG">
+              Undergraduate (UG)
+            </option>
+
+            <option value="PG">
+              Postgraduate (PG)
+            </option>
+
+          </select>
+
+          <button class="btn btn-primary"
+                  id="checkEligibility">
+            Check Eligibility
+          </button>
+
+          <div class="result"
+               id="eligibilityResult"
+               hidden>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section" id="how-it-works">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            WORKFLOW
+          </span>
+
+          <h2>How It Works</h2>
+
+        </div>
+
+        <div class="steps-grid">
+
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Explore</h3>
+            <p>Browse scholarship opportunities.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>Filter</h3>
+            <p>Select your education level.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Review</h3>
+            <p>Check scheme requirements.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">04</div>
+            <h3>Prepare</h3>
+            <p>Complete your document checklist.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">ABOUT US</span>
+
+          <h2>About Cognivex</h2>
+
+          <p>
+            Cognivex is a scholarship assistance
+            prototype designed to simplify
+            scholarship discovery, eligibility
+            guidance and document preparation.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            COGNIVEX SUPPORT
+          </span>
+
+          <h2>Scholarship Assistance</h2>
+
+          <p>
+            Explore available guidance through
+            the scholarship navigator.
+          </p>
+
+        </div>
+
+        <div style="text-align:center">
+
+          <a href="./page/conversation.html"
+             class="btn btn-primary">
+            Open Voice Assistant →
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      <h3>COGNIVEX</h3>
+      <p>Scholarship Voice Navigator</p>
+      <p>EY Techathon 7.0 | Prototype</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function() {
+
+      navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        navLinks.classList.contains("open")
+      );
+
+    });
+
+    const checkButton =
+      document.getElementById("checkEligibility");
+
+    checkButton.addEventListener("click", function() {
+
+      const level =
+        document.getElementById("educationLevel").value;
+
+      const result =
+        document.getElementById("eligibilityResult");
+
+      result.hidden = false;
+
+      if (level === "") {
+
+        result.textContent =
+          "Please select your education level.";
+
+      } else {
+
+        result.textContent =
+          "Selected level: " + level +
+          ". Explore Scholarships to review " +
+          "potential opportunities. Verify full " +
+          "eligibility on the official portal.";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
